@@ -7,7 +7,8 @@ a Waveshare ESP32-S3-Touch-LCD-1.69 board (revision V2.1) in a 3D-printed case. 
 https://techbryan.com/tamagotchi-guide.
 
 This is a fork of [Bryan Lin's original CatWalk project](https://github.com/bryanlin850/tamagotchi-step-counter).
-It adds Slovak language support and regional display settings to the **standalone firmware (1.0.10)**.
+It adds Slovak language support, regional display settings and manual home-screen sleep to the
+**standalone firmware (1.0.10)**.
 The firmware that pairs with the app remains unchanged.
 
 ## What's new in this fork
@@ -22,9 +23,13 @@ The firmware that pairs with the app remains unchanged.
   tiles. Tap either tile to toggle its setting. BACK returns to the first menu page, then to the
   home screen. Before hatching, the same settings are accessible from INFO.
 - **Persistent preferences:** language and time format are saved in flash and survive power cycles.
+- **Manual display sleep:** a short PWR press on the home screen immediately darkens the display
+  without interrupting step counting. Either physical button wakes the display. Short PWR presses
+  elsewhere retain existing navigation behavior, and holding PWR for five seconds still switches
+  the egg off. Home-screen button labels now read MENU and SLEEP (USPAŤ in Slovak).
 
-The standalone build was compiled successfully for the ESP32-S3, the Slovak interface was tested
-on a physical CatWalk egg, and all 153 desktop regression tests passed.
+The standalone build compiled successfully for the ESP32-S3. The Slovak interface and manual
+display sleep were tested on a physical CatWalk egg; all 155 desktop regression tests passed.
 
 ## Firmware versions
 
@@ -37,14 +42,14 @@ There are two versions of the firmware. Pick one:
 | Your steps | On the egg and in the app | On the egg |
 | Settings | In the app or on the egg | On the egg |
 | New versions | The egg updates itself over Wi-Fi | Flash it again over USB |
-| Version | 1.1.0 (unchanged upstream firmware) | 1.0.10 + Slovak localization |
+| Version | 1.1.0 (unchanged upstream firmware) | 1.0.10 + localization and manual sleep |
 
 - **With the app** is the version developed by the original author. It pairs with CatWalk over
   Bluetooth and syncs over Wi-Fi. The app is in testing and isn't on the App Store yet: for now the way to get it is the
   guide's [flasher](https://techbryan.com/tamagotchi-guide/flash), which shows how once it has put
   this firmware on your egg.
 - **On its own** needs no phone, no account and no Wi-Fi. The egg paints its cat itself. This fork
-  builds on 1.0.10, which adds streaks, and provides the localization settings above.
+  builds on 1.0.10, which adds streaks, and provides the localization and manual sleep features above.
 
 You can move an egg from one to the other, but it starts over as a new egg with a new cat each time.
 
@@ -67,7 +72,7 @@ settings. Do not erase the entire flash or use the merged whole-flash image if y
 
 The original author's [browser flasher](https://techbryan.com/tamagotchi-guide/flash) installs
 upstream firmware, not the customized firmware in this fork. Build and upload from this fork to
-use the localization changes.
+use the fork's changes.
 
 For coding agents, each firmware folder has its own README and AGENTS.md with the build steps.
 
