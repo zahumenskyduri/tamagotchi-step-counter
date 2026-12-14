@@ -182,6 +182,7 @@ constexpr Translation kSlovak[] = {
     {"SET", "NASTAVIŤ"},
     {"SHAKE TO HATCH", "ZATRAS VAJÍČKOM"},
     {"SHAKE!", "ZATRAS!"},
+    {"SLEEP", "USPAŤ"},
     {"SNEAKER", "TENISKA"},
     {"SNIFF SNIFF...", "ČUCH ČUCH..."},
     {"SOCK", "PONOŽKA"},
